@@ -254,7 +254,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="min-h-screen bg-[#FAFAFA] py-8 px-4 text-gray-900">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
@@ -263,7 +263,7 @@ export default function Home() {
         </div>
 
         {/* Main Card */}
-        <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+        <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
           {/* Error Alert */}
           {error && (
             <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded text-red-700">
@@ -283,7 +283,7 @@ export default function Home() {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               CSVファイルをアップロード
             </label>
-            <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-400 transition">
+            <div className="border-2 border-dashed border-gray-300 rounded-xl bg-gray-50 p-6 text-center transition hover:border-[#0F6CBD] hover:bg-blue-50">
               <input
                 type="file"
                 accept=".csv"
@@ -338,7 +338,7 @@ export default function Home() {
                   }
                   reader.readAsArrayBuffer(file)
                 }}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-4 py-2 focus:border-[#0F6CBD] focus:outline-none focus:ring-4 focus:ring-[#0F6CBD]/15"
               >
                 <option value="UTF-8">UTF-8</option>
                 <option value="Shift_JIS">Shift_JIS (シフトJIS)</option>
@@ -352,7 +352,7 @@ export default function Home() {
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 住所が含まれている列を選択（複数選択可能）
               </label>
-              <div className="space-y-2 p-3 border border-gray-300 rounded-lg bg-gray-50">
+              <div className="space-y-2 rounded-xl border border-gray-200 bg-gray-50 p-3">
                 {columns.map((col) => (
                   <label key={col} className="flex items-center cursor-pointer">
                     <input
@@ -365,7 +365,7 @@ export default function Home() {
                           setAddressColumns(addressColumns.filter((c) => c !== col))
                         }
                       }}
-                      className="w-4 h-4 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+                      className="h-4 w-4 rounded text-[#0F6CBD] focus:ring-2 focus:ring-[#0F6CBD]"
                     />
                     <span className="ml-2 text-sm text-gray-700">{col}</span>
                   </label>
@@ -386,8 +386,8 @@ export default function Home() {
               disabled={!file || addressColumns.length === 0 || loading || !geocoderReady}
               className={`w-full py-3 px-4 rounded-lg font-medium text-white transition ${
                 loading || !file || addressColumns.length === 0 || !geocoderReady
-                  ? "bg-gray-400 cursor-not-allowed"
-                  : "bg-blue-600 hover:bg-blue-700"
+                  ? "bg-gray-300 text-gray-600 cursor-not-allowed"
+                  : "bg-[#0F6CBD] hover:brightness-75"
               }`}
             >
               {!geocoderReady
@@ -403,7 +403,7 @@ export default function Home() {
             <div className="mb-6">
               <div className="w-full bg-gray-200 rounded-full h-2">
                 <div
-                  className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                  className="h-2 rounded-full bg-[#0F6CBD] transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -424,7 +424,7 @@ export default function Home() {
                       value="separate"
                       checked={coordinateFormat === "separate"}
                       onChange={() => setCoordinateFormat("separate")}
-                      className="text-blue-600 focus:ring-blue-500"
+                      className="text-[#0F6CBD] focus:ring-[#0F6CBD]"
                     />
                     2列（緯度 / 経度）
                   </label>
@@ -435,7 +435,7 @@ export default function Home() {
                       value="combined"
                       checked={coordinateFormat === "combined"}
                       onChange={() => setCoordinateFormat("combined")}
-                      className="text-blue-600 focus:ring-blue-500"
+                      className="text-[#0F6CBD] focus:ring-[#0F6CBD]"
                     />
                     1列（緯度, 経度）
                   </label>
@@ -512,7 +512,7 @@ export default function Home() {
           {data.length > 0 && !loading && (
             <button
               onClick={handleDownload}
-              className="w-full py-3 px-4 rounded-lg font-medium text-white bg-green-600 hover:bg-green-700 transition"
+              className="w-full rounded-lg bg-emerald-600 px-4 py-3 font-medium text-white transition hover:brightness-75"
             >
               ⬇️ CSVをダウンロード
             </button>
@@ -520,7 +520,7 @@ export default function Home() {
         </div>
 
         {/* Info Section */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
           <h3 className="font-medium text-blue-900 mb-2">ℹ️ 使用方法と特徴</h3>
           <ul className="text-sm text-blue-800 space-y-1">
             <li>• Geoloniaのコミュニティジオコーダー（国土交通省の位置参照情報を使用）を採用</li>
@@ -535,9 +535,9 @@ export default function Home() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 bg-slate-950/80 py-10 text-center text-sm text-white/50 mt-12">
+      <footer className="mt-12 border-t border-gray-200 py-8 text-center text-sm text-gray-500">
         <p>
-          © <a href="https://visualizing.jp/" target="_blank" className="hover:text-white/70 transition">Visualizing.JP</a> | <a href="https://www.dataviz.jp/" target="_blank" className="hover:text-white/70 transition">Dataviz.JP</a>
+          © <a href="https://visualizing.jp/" target="_blank" className="text-[#0F6CBD] hover:underline">Visualizing.JP</a> | <a href="https://www.dataviz.jp/" target="_blank" className="text-[#0F6CBD] hover:underline">Dataviz.JP</a>
         </p>
       </footer>
     </div>
